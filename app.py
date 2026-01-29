@@ -7,6 +7,7 @@ from datetime import datetime
 # Import modular components
 from ml_utils.embedding_model import load_embedding_model
 from engine.recommender import process_candidates
+from database import DatabaseManager
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -20,44 +21,83 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- Authentication Section ---
+# --- Authentication + DB (SQLite) ---
 
-def login():
-    st.markdown("""
+@st.cache_resource
+def get_db() -> DatabaseManager:
+    # Caches the DB manager across reruns.
+    return DatabaseManager()
+
+
+def auth_screen(db: DatabaseManager) -> None:
+    st.markdown(
+        """
         <div style="text-align: center; margin-top: 2rem;">
-            <h3>🔐 Login</h3>
+            <h2>🧠 Candidate Recommendation Engine</h2>
+            <h3>🔐 Sign in</h3>
         </div>
-        <style>
-            .stTextInput > div > div > input {
-                padding: 0.4rem;
-                font-size: 0.9rem;
-            }
-            .stButton button {
-                padding: 0.3rem 0.8rem;
-                font-size: 0.9rem;
-            }
-        </style>
-    """, unsafe_allow_html=True)
+        """,
+        unsafe_allow_html=True,
+    )
 
-    col1, col2, col3 = st.columns([1.5, 2, 1.5])
+    col1, col2, col3 = st.columns([1.2, 2, 1.2])
     with col2:
-        with st.form("login_form", clear_on_submit=False):
-            username = st.text_input("Username", key="username_input")
-            password = st.text_input("Password", type="password", key="password_input")
-            submitted = st.form_submit_button("Login")  # Enter now works here
+        login_tab, signup_tab = st.tabs(["Login", "Sign up"])
 
-            if submitted:
-                if username and password == "sprouts123":  # Replace with real logic
-                    st.session_state.user = username
-                    st.success(f"Welcome, {username}!")
-                    st.rerun()
-                else:
-                    st.error("Invalid username or password")
+        with login_tab:
+            with st.form("login_form", clear_on_submit=False):
+                username = st.text_input("Username", key="login_username")
+                password = st.text_input("Password", type="password", key="login_password")
+                submitted = st.form_submit_button("Login")
+
+                if submitted:
+                    user = db.authenticate(username=username, password=password)
+                    if user:
+                        st.session_state.user = {
+                            "id": user.id,
+                            "username": user.username,
+                            "email": user.email,
+                            "full_name": user.full_name,
+                            "role": user.role,
+                        }
+                        st.success(f"Welcome, {user.full_name or user.username}!")
+                        st.rerun()
+                    else:
+                        st.error("Invalid username/password, or account disabled.")
+
+            st.caption("Demo accounts: `admin` / `Admin@123`, `demo` / `Demo@123`")
+
+        with signup_tab:
+            with st.form("signup_form", clear_on_submit=False):
+                st.write("Create a new account")
+                su_username = st.text_input("Username", key="su_username")
+                su_email = st.text_input("Email", key="su_email")
+                su_full_name = st.text_input("Full name (optional)", key="su_full_name")
+                su_password = st.text_input("Password", type="password", key="su_password")
+                su_password2 = st.text_input("Confirm password", type="password", key="su_password2")
+                submitted2 = st.form_submit_button("Sign up")
+
+                if submitted2:
+                    if su_password != su_password2:
+                        st.error("Passwords do not match.")
+                    else:
+                        ok, msg = db.create_user(
+                            username=su_username,
+                            email=su_email,
+                            password=su_password,
+                            full_name=su_full_name,
+                            role="user",
+                        )
+                        if ok:
+                            st.success(msg + " You can now log in.")
+                        else:
+                            st.error(msg)
 
 
+db = get_db()
 
 if "user" not in st.session_state:
-    login()
+    auth_screen(db)
     st.stop()
 
 # Header
@@ -70,7 +110,10 @@ st.markdown("""
 with st.sidebar:
     # Show logged-in user info at the top
     if "user" in st.session_state:
-        st.markdown(f"👤 **{st.session_state.user}**")
+        u = st.session_state.user
+        display_name = u.get("full_name") or u.get("username")
+        st.markdown(f"👤 **{display_name}**")
+        st.caption(f"{u.get('email', '')}")
         if st.button("🚪 Logout"):
             del st.session_state.user
             st.rerun()

@@ -79,7 +79,10 @@ This application helps recruiters and hiring managers quickly identify the best 
 
 ### Usage
 
-1. **Login** username: `sprouts123` and password: `sprouts123`
+1. **Login or Sign up**
+   - You can create a user via the **Sign up** tab in the app, or use the seeded demo accounts:
+     - `admin` / `Admin@123`
+     - `demo` / `Demo@123`
 2. **Enter Job Description** in the text area
 3. **Upload Resumes** (PDF/DOCX) or enter manually
 4. **Click "Recommend Candidates"** to analyze
@@ -137,6 +140,7 @@ candidate_recommendation_engine/
 - **File Processing**: pdfplumber, python-docx
 - **Data Processing**: Pandas, NumPy, Scikit-learn
 - **Visualization**: Plotly
+- **Auth + DB**: SQLite + SQLAlchemy + Passlib (PBKDF2-SHA256)
 
 ### Algorithm
 1. **Text Extraction**: Parse resumes from PDF/DOCX files

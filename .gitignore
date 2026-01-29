@@ -58,6 +58,9 @@ logs/
 # Streamlit
 .streamlit/
 
+# Local SQLite database (created at runtime)
+candidate_recommendation.db
+
 # Model files (if cached locally)
 *.pkl
 *.joblib
