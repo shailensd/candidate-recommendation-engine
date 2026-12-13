@@ -1,0 +1,1108 @@
+=== r01
+Professional summary
+Software engineer with six years of experience building business systems. I like clear ownership, small reviewable changes and leaving a codebase easier to work in than I found it. Comfortable working with product managers to cut scope and ship in stages.
+
+Senior Software Engineer, online retail company (2021 to present)
+- Built and operated order-processing APIs in Python with FastAPI and Django, serving 2 million requests a day.
+- Designed PostgreSQL schemas for orders, refunds and inventory, and tuned the slowest queries with better indexes.
+- Added Redis caching in front of the product catalogue, cutting median response time by more than half.
+- Containerized services with Docker and deployed them to AWS ECS behind a load balancer.
+- Added pytest suites and raised coverage from 40% to 85%.
+- Mentored two junior engineers through weekly pairing sessions and code review.
+
+Software Engineer, logistics startup (2018 to 2021)
+- Maintained a Django application used by warehouse staff to plan shipments.
+- Wrote integrations with three courier services, including retries and error reporting.
+- Moved nightly batch jobs from cron scripts to a task queue with monitoring.
+- Took part in the on-call rotation and wrote runbooks for recurring failures.
+
+Selected work and achievements
+- Rebuilt the refund flow after a run of duplicate payments, adding idempotency keys, clearer state transitions and an audit table the finance team can query themselves.
+- Led the split of one large checkout module into two services, moving traffic over gradually and keeping a way back at every step.
+- At the start of each quarter, agreed reliability targets with product managers and reserved time for the work needed to meet them.
+- Wrote design notes before larger changes and asked for objections early, which kept review discussions short and specific.
+- Investigated a memory leak in a long-running worker process and fixed it, ending a pattern of nightly restarts.
+- Interviewed engineering candidates and helped write the take-home exercise and its marking guide.
+- Introduced a short checklist for releases covering migrations, feature flags and how to roll back.
+
+Education
+Bachelor of Science in Information Systems.
+
+Skills
+Python, FastAPI, Django, PostgreSQL, Redis, Docker, AWS, pytest, Git.
+
+Other
+Speaker at a local developer meetup on database indexing. Enjoys cycling and cooking.
+
+=== r02
+Profile
+Server-side developer with four years of experience on consumer products. I care about reliability and about writing things down so the next person is not guessing. Happiest when a vague request turns into a small, working release.
+
+Developer, event ticketing platform (2022 to present)
+- Wrote the web services behind ticket search, checkout and account management.
+- Built endpoints and authentication, including password reset and third-party sign-in.
+- Moved slow work such as receipt emails and seat release into background jobs.
+- Planned and ran database migrations on a busy Postgres instance without downtime.
+- Most work was in Flask. Shipped in containers to Google Cloud Run.
+- Kept the integration tests green in CI and fixed flaky ones instead of skipping them.
+
+Developer, digital agency (2020 to 2022)
+- Delivered back ends for client websites: content management, booking forms and payment webhooks.
+- Estimated work with clients and demonstrated progress every two weeks.
+- Wrote deployment scripts so releases no longer depended on one person's laptop.
+
+Selected work and achievements
+- Redesigned seat reservation so two buyers could no longer hold the same seat during a busy sale, then load tested it before a large concert release.
+- Added rate limiting to public endpoints after automated buyers began overwhelming the search pages.
+- Wrote the first proper setup guide for the team, cutting the time for a new developer to run the system from days to an afternoon.
+- Worked with the support team to build a small admin screen for reissuing tickets, so engineers no longer edited records by hand.
+- Cleaned up logging so that one customer's journey can be followed from request to background job.
+- Proposed retiring two unused features and removed several thousand lines of old code after confirming nobody depended on them.
+- Took turns as release captain and wrote short summaries of what changed for non-engineering colleagues.
+
+Education
+Diploma in Software Development. Ongoing self-study in system design.
+
+Tools
+Python, Flask, SQLAlchemy, Postgres, Docker, Google Cloud, GitHub Actions.
+
+Interests
+Organizes a neighbourhood board game night and contributes documentation fixes to open source projects.
+
+=== r03
+Summary
+Java developer with five years in banking and insurance software. Methodical, comfortable in large codebases and used to regulated environments with formal change control.
+
+Java Developer, insurance provider (2021 to present)
+- Built microservices with Spring Boot for policy quotes and claims intake.
+- Designed REST APIs consumed by the web portal and by partner brokers.
+- Modelled data in Oracle and wrote stored procedures for month-end reporting.
+- Wrote JUnit tests and integration tests run by Jenkins on every merge.
+- Used Docker for local development so new joiners could start on day one.
+
+Associate Developer, bank (2019 to 2021)
+- Fixed defects in a payments reconciliation system written in Java.
+- Added audit logging required by the compliance team.
+- Used Python occasionally for one-off scripts to compare data extracts.
+
+Selected work and achievements
+- Reworked the claims intake service so that incomplete submissions are saved and can be resumed, which reduced calls to the contact centre.
+- Coordinated with partner brokers to version the public interfaces and retire old ones with plenty of notice.
+- Reduced the month-end reporting run from most of a night to under two hours by rewriting the heaviest queries.
+- Prepared evidence for internal and external audits, including change records and access reviews.
+- Upgraded several services to a newer Java release and removed libraries that were no longer maintained.
+- Paired with testers to turn manual regression scripts into automated checks.
+- Presented a short proposal for consistent error codes across teams, which was adopted for new services.
+- Supported production releases outside office hours on a rotating basis.
+
+Education
+Bachelor of Engineering in Computer Science.
+
+Certifications
+Oracle Certified Professional, Java SE.
+
+Skills
+Java, Spring Boot, Hibernate, Oracle, REST, JUnit, Jenkins, Maven, Git.
+
+Other
+Volunteers as a mentor for first-year students and plays in an amateur football league.
+
+=== r04
+Objective
+Recent computer science graduate looking for a first full-time engineering role where I can learn from experienced developers and contribute to a real product.
+
+Software Engineering Intern, small software company (12 months)
+- Built a to-do and reminders API with Flask and SQLite for an internal tool.
+- Fixed bugs in a Django admin site used by the support team.
+- Wrote unit tests for the bugs I fixed so they would not return.
+- Joined daily stand-ups and code reviews and learned to split work into smaller pull requests.
+
+University projects
+- Library management system with a relational database, including schema design and reporting queries.
+- A simple chat server in C for the networking course.
+- Group project for software testing: test plans, boundary cases and a short defect report.
+
+Selected work and achievements
+- During the internship, asked to take on the reminder emails feature and delivered it with help from a senior developer, including handling time zones.
+- Rewrote a confusing settings page after watching two support colleagues struggle with it.
+- Kept a notebook of review comments and turned the common ones into a personal checklist before opening a pull request.
+- Final year project: a room booking system for the department, with a relational database, a simple web front end and conflict checking for overlapping bookings.
+- Presented the project to a panel and answered questions about design choices and what I would change next time.
+- Tutored two second-year students in introductory programming.
+- Completed a short online course on writing clear technical documentation.
+- Looking for a team that does code review seriously and is willing to teach.
+
+Education
+Bachelor of Science in Computer Science. Coursework: data structures, algorithms, databases, operating systems, software testing.
+
+Skills
+Python, Flask, basic Django, SQL, Git. Currently learning Docker.
+
+Activities
+Member of the university programming club, where I helped run beginner workshops. Part-time barista during studies.
+
+=== r05
+Summary
+IT support specialist with seven years helping office staff stay productive. Patient, calm under pressure and good at explaining technical problems in plain language.
+
+IT Support Specialist, law firm (2019 to present)
+- Reset passwords, unlocked accounts and set up multi-factor authentication.
+- Imaged and issued laptops, printers and phones for new employees.
+- Managed Office 365 accounts, mailboxes and shared drives.
+- Logged tickets and escalated database, API and cloud problems to the vendor teams.
+- Wrote short how-to articles that reduced repeat calls.
+
+Help Desk Technician, school district (2017 to 2019)
+- Supported teachers with classroom equipment and software installs.
+- Kept an inventory of devices and arranged repairs.
+
+Selected work and achievements
+- Rolled out multi-factor authentication to about two hundred staff, scheduling short sessions so that nobody was locked out on a court deadline.
+- Built a new starter checklist with the office manager so accounts and equipment are ready on the first morning.
+- Replaced an unreliable shared printer setup and documented the steps for the next person.
+- Tracked recurring tickets in a spreadsheet and used it to argue for replacing the oldest laptops.
+- Recovered files for staff from backups after accidental deletions.
+- Sat in on vendor calls when the case management system was slow and passed on clear descriptions of what users saw.
+- Ran a lunchtime session on spotting phishing emails.
+- Covered reception occasionally during staff shortages.
+
+Training
+Completed an online Python basics course. CompTIA A+ certification.
+
+Education
+Associate degree in Information Technology.
+
+Skills
+Windows, macOS, Office 365, Active Directory, ticketing tools, customer service.
+
+Other
+Familiar with the terms API, database and cloud from helpdesk escalations. Coaches a youth basketball team.
+
+=== r06
+Keywords
+Python Django Flask FastAPI REST API PostgreSQL Docker AWS testing CI/CD Kubernetes React machine learning SQL.
+
+Summary
+Friendly and target-driven sales associate who enjoys helping customers find the right product. Quick to learn new systems and comfortable on a busy shop floor.
+
+Sales Associate, mobile phone retailer (3 years)
+- Sold mobile phone plans, handsets and accessories in a high street store.
+- Met or exceeded monthly sales targets in most months.
+- Explained contract terms and data allowances to customers in simple language.
+- Handled returns and complaints and passed difficult cases to the store manager.
+- Trained new staff on the point-of-sale system.
+- Kept displays stocked and helped with stock counts.
+
+Shop Assistant, supermarket (1 year)
+- Worked the checkout and restocked shelves during evening shifts.
+
+Selected work and achievements
+- Learned the details of each new handset launch and ran demonstrations for customers who were unsure what to choose.
+- Built a simple spreadsheet the team used to track daily targets and accessories sold.
+- Acted as keyholder on weekends, opening and closing the store and counting the till.
+- Recognised twice as employee of the month for customer feedback.
+- Helped older customers set up their new phones and transfer contacts and photos.
+- Followed identity checks carefully when setting up contracts and flagged suspicious applications to the manager.
+- Suggested a change to the queueing arrangement during busy launch days.
+- Enjoys reading technology news and has started watching introductory programming videos.
+- Looking for a role with training and room to progress.
+
+Education
+High school diploma.
+
+Skills
+Customer service, upselling, cash handling, teamwork, time keeping.
+
+Interests
+Fitness, video games and building my own computer. Interested in moving into the technology industry one day.
+
+=== r07
+Summary
+Data scientist with four years in subscription businesses. I focus on questions that change a decision, and I would rather ship a simple model that is trusted than a complex one that is ignored.
+
+Data Scientist, streaming service (2022 to present)
+- Built churn models with scikit-learn and XGBoost that drive the retention team's weekly outreach.
+- Developed pricing models to estimate how demand responds to plan changes.
+- Wrote the SQL that feeds the models and added checks for late or missing data.
+- Designed and analyzed A/B tests for the growth team, including sample size planning.
+- Presented recommendations to executives, with the uncertainty stated plainly.
+
+Junior Data Scientist, insurance company (2020 to 2022)
+- Built claim-likelihood models and monitored them for drift.
+- Created Tableau dashboards used by regional managers.
+- Ran an internal workshop on common mistakes in reading test results.
+
+Selected work and achievements
+- Worked with the retention team to define what counts as a cancelled subscriber, ending a long argument between two reports that never matched.
+- Set up a holdout group so the effect of outreach can be measured instead of assumed.
+- Stopped a planned price change after an experiment showed the early gain disappeared once renewals were counted.
+- Built a shared template for experiment write-ups with the decision, the evidence and what we still do not know.
+- Added monitoring that alerts when model inputs shift, after a tracking change quietly degraded predictions.
+- Reviewed analyses by colleagues and encouraged them to state assumptions before looking at results.
+- Trained product managers to read confidence intervals and to choose a success measure before launching a test.
+- Partnered with engineers to run the scoring job on a reliable schedule.
+
+Education
+Master of Science in Statistics. Bachelor of Science in Mathematics.
+
+Skills
+Python, pandas, scikit-learn, XGBoost, SQL, statistics, experimentation, Tableau, Git.
+
+Other
+Writes a small blog explaining statistics with everyday examples.
+
+=== r08
+Profile
+Quantitative researcher with a PhD in economics and three years in industry. Interested in questions about cause and effect, and in explaining results to people who have to act on them.
+
+Quantitative Researcher, consumer goods company (2023 to present)
+- Forecast weekly demand across product lines using regression and classification.
+- Applied causal inference methods to measure the effect of promotions.
+- Ran randomized trials with the marketing team across regions.
+- Explained findings to managers without technical backgrounds through short written memos.
+- Daily tools: pandas, statsmodels and BigQuery.
+
+Doctoral Researcher, university (2018 to 2023)
+- Dissertation on how households respond to price changes, using large transaction datasets.
+- Taught tutorials in econometrics to undergraduate students.
+- Published two papers in peer-reviewed journals and presented at conferences.
+- Cleaned and joined administrative records from several public sources.
+
+Selected work and achievements
+- Designed a regional rollout so that the effect of a new loyalty offer could be separated from seasonal swings.
+- Replaced a spreadsheet forecast with a documented model and a weekly review of where it was wrong and why.
+- Advised leadership against reading a sales spike as success when a competitor had been out of stock that week.
+- Built reusable analysis notebooks so marketing analysts can run standard comparisons on their own.
+- Agreed with the marketing team, before each trial, what result would lead them to continue or stop.
+- Checked randomization balance and documented any problems in how trials were run in the field.
+- Gave a talk inside the company on why correlation in loyalty data can mislead.
+- Supervised a summer intern working on store clustering.
+
+Education
+PhD in Economics. Master of Arts in Economics. Bachelor of Arts in Economics and Mathematics.
+
+Skills
+Python, pandas, statsmodels, R, BigQuery, experimental design, causal inference, econometrics.
+
+Other
+Reviewer for an academic journal. Speaks English and Spanish.
+
+=== r09
+Summary
+Data analyst with three years turning messy operational data into reports people rely on. Detail oriented and keen to move further into predictive work.
+
+Data Analyst, healthcare services company (2022 to present)
+- Built dashboards in Power BI for operations, finance and clinic managers.
+- Wrote complex SQL reports joining appointment, billing and staffing data.
+- Used Python to clean and deduplicate data before reporting.
+- Calculated statistical significance for email campaign tests.
+- Met with department heads to agree definitions so numbers matched across teams.
+
+Reporting Assistant, retail chain (2021 to 2022)
+- Prepared weekly sales summaries in Excel.
+- Automated a manual report with spreadsheet formulas and macros, saving several hours each week.
+
+Selected work and achievements
+- Traced a long-standing mismatch in appointment counts to cancelled bookings being included in one system and not the other.
+- Built a data quality page that shows missing or unusual values each morning.
+- Ran training sessions so clinic managers could filter dashboards without requesting new reports.
+- Prepared a staffing analysis that helped move reception cover to the busiest hours.
+- Documented where each figure comes from and who owns its definition.
+- Compared two reminder messages and reported which led to fewer missed appointments, with a note on how confident we could be.
+- Handled ad hoc requests from finance during the annual budget round.
+- Retired a dozen reports that nobody had opened in months.
+- Started a small internal group where analysts share queries and ask for review.
+
+Education
+Bachelor of Business Administration with a minor in statistics.
+
+Certifications
+Microsoft Power BI Data Analyst.
+
+Skills
+SQL, Power BI, Excel, basic Python, data cleaning, stakeholder meetings.
+
+Development
+Studying machine learning through an online course. No production machine learning experience yet.
+
+=== r10
+Summary
+Machine learning engineer with five years building computer vision systems. Strongest at turning research prototypes into services that stay fast and stable.
+
+Machine Learning Engineer, manufacturing technology firm (2021 to present)
+- Deployed deep learning models that detect defects in images from the production line.
+- Built training pipelines with PyTorch, including data versioning and repeatable experiments.
+- Wrote GPU inference services in Python and reduced latency through batching and model quantization.
+- Monitored model accuracy in production and set up retraining when it dropped.
+- Worked with hardware engineers to deploy models on edge devices.
+
+Software Engineer, imaging company (2019 to 2021)
+- Developed Python tools for labelling and reviewing medical images.
+- Wrote APIs that served processing results to a desktop application.
+- Packaged applications with Docker.
+
+Selected work and achievements
+- Reduced false alarms on the inspection line by collecting examples of harmless scratches and reflections and retraining with them.
+- Built a review screen where operators can correct predictions, feeding the labels back into training.
+- Compared model architectures on accuracy, memory use and speed before choosing what would run on the factory hardware.
+- Wrote alerts for camera faults and lighting changes that would otherwise look like model failure.
+- Automated model packaging so a new version can be released to a site without an engineer travelling there.
+- Kept a record of datasets and settings so any released model can be reproduced.
+- Debugged an intermittent crash in the inference service under heavy load and fixed it.
+- Mentored a junior engineer on writing testable training code.
+
+Education
+Master of Science in Computer Science with a focus on computer vision.
+
+Skills
+Python, PyTorch, CUDA, ONNX, Docker, Linux, image processing.
+
+Notes
+Little involvement so far in experiment design or in reporting to business stakeholders.
+
+Interests
+Robotics competitions and photography.
+
+=== r11
+Summary
+Reliable data entry clerk with four years of experience handling records quickly and accurately. Organized, punctual and happy with repetitive work that has to be right.
+
+Data Entry Clerk, medical billing office (4 years)
+- Entered customer and patient records into a database with 99.5% accuracy.
+- Checked forms for missing information and followed up by phone or email.
+- Produced weekly Excel spreadsheets summarising volumes processed.
+- Filed and scanned paper documents and kept the archive in order.
+- Followed privacy rules when handling personal information.
+- Helped train two temporary staff during a busy period.
+
+Receptionist, dental clinic (1 year)
+- Greeted patients, booked appointments and answered the telephone.
+
+Selected work and achievements
+- Cleared a backlog of several thousand records left after a system change, without missing the daily work.
+- Noticed that one form design caused frequent mistakes and suggested a new layout, which the office adopted.
+- Cross-checked entries against source documents in a weekly sample and logged the errors found.
+- Removed duplicate patient records after confirming each one with a supervisor.
+- Prepared mailing lists and printed letters in batches.
+- Ordered stationery and kept the scanner and printer in working order.
+- Wrote a one page guide to the most common coding rules for new temporary staff.
+- Trusted with sensitive files and locked storage.
+- Attendance record with no unplanned absences in the last two years.
+- Comfortable learning new software with a short demonstration.
+
+Education
+High school diploma. Short course in office administration.
+
+Skills
+Typing at 70 words per minute, Excel, Word, filing, attention to detail.
+
+Other
+Volunteers at a community food bank, keeping the delivery log. Enjoys crosswords.
+
+=== r12
+Profile
+Mathematics teacher of nine years moving into data work. Used to explaining difficult ideas to a sceptical audience and to planning carefully.
+
+High School Mathematics Teacher (9 years)
+- Taught algebra, calculus, statistics and probability to classes of thirty.
+- Used assessment data to spot which topics students were struggling with and adjusted lessons.
+- Led the mathematics department's curriculum review.
+- Ran an after-school club for competition problems.
+- Presented to parents and school leadership on attainment results.
+
+Data Science Bootcamp (six weeks, last summer)
+- Covered Python, pandas, visualisation and introductory machine learning.
+- Capstone project predicting house prices with regression in Python, including a short presentation of the results.
+
+Selected work and achievements
+- Rebuilt the statistics unit around real data that students collected themselves, which improved engagement and exam results.
+- Kept a mark tracking workbook for the department and showed colleagues how to use it.
+- Explained to parents what predicted grades can and cannot tell them.
+- Supervised student investigations, insisting on a clear question, a sensible sample and an honest statement of limitations.
+- During the bootcamp, cleaned a property dataset, handled missing values, compared several regression models and explained which features mattered most.
+- Mentored newly qualified teachers through their first year.
+- Organised the school's participation in a national mathematics challenge.
+- Currently working through further exercises in data manipulation and database queries in spare time.
+- Seeking an entry level analyst or junior data science position.
+
+Education
+Bachelor of Science in Mathematics. Postgraduate certificate in education.
+
+Skills
+Statistics, probability, basic Python, spreadsheets, public speaking, mentoring.
+
+Other
+Keeps a small personal project analysing local weather records. Runs half marathons.
+
+=== r13
+Summary
+Frontend engineer with five years on business software. I think about the person using the screen, including those using a keyboard or a screen reader.
+
+Frontend Engineer, analytics software company (2022 to present)
+- Built a design system of reusable React and TypeScript components used by four product teams.
+- Built customer dashboards with filtering, charts and export.
+- Led an accessibility audit to WCAG 2.1 AA and fixed the issues it found.
+- Integrated GraphQL APIs and handled loading and error states consistently.
+- Wrote component tests with Jest and Testing Library.
+
+Frontend Developer, online education company (2020 to 2022)
+- Rebuilt the course player as a responsive React application.
+- Improved page load time by splitting bundles and compressing images.
+- Worked with designers to turn Figma mockups into HTML and CSS.
+
+Selected work and achievements
+- Worked with designers to reduce many slightly different buttons, forms and dialogs to one consistent set with written usage guidance.
+- Fixed keyboard traps and missing labels found in the audit and added automated checks to stop them returning.
+- Made large tables usable by rendering only the visible rows and keeping headers in place.
+- Added dark mode and support for larger text sizes without layout breakage.
+- Ran sessions where developers tried the product with a screen reader.
+- Agreed interface contracts with backend engineers before building new screens, which avoided late surprises.
+- Set up visual comparison checks in the build so unintended style changes are caught.
+- Reviewed pull requests across teams and maintained the component documentation site.
+
+Education
+Bachelor of Science in Computer Science.
+
+Skills
+TypeScript, JavaScript, React, HTML, CSS, GraphQL, REST, Jest, accessibility, Webpack, Vite.
+
+Other
+Gives talks on inclusive design at local meetups and enjoys pottery.
+
+=== r14
+About me
+Web interface developer with four years in travel and hospitality. I enjoy the details that make a page feel easy: sensible focus order, fast loading and layouts that do not break on small screens.
+
+Web UI Developer, travel company (2022 to present)
+- Created the customer booking site, including search, seat selection and payment steps.
+- Wrote reusable interface components shared across three brands.
+- Designed layouts that work on phones, tablets and desktops.
+- Added keyboard and screen reader support after testing with real users.
+- Used modern JavaScript with React, styled with CSS, with data loaded from JSON web services.
+- Checked components with automated tests before release.
+
+Web Developer, hotel group (2021 to 2022)
+- Maintained promotional pages and email templates.
+- Fixed cross-browser layout problems.
+- Worked with marketing to publish campaigns on tight deadlines.
+
+Selected work and achievements
+- Rebuilt the payment step after analytics showed many visitors leaving there, with clearer errors and fewer fields.
+- Reduced the size of the search page so it loads quickly on slow mobile connections.
+- Handled dates, currencies and languages for visitors booking from several countries.
+- Sat with two blind testers, then reordered headings and announced form errors properly.
+- Created a shared style guide covering spacing, colour contrast and component states.
+- Coordinated with the team that owns the reservation system to agree on the data each screen needs.
+- Added feature switches so changes could be shown to a small share of visitors first.
+- Investigated layout problems reported from older tablets and fixed them.
+- Helped a new colleague learn the codebase.
+
+Education
+Diploma in Interactive Media.
+
+Skills
+JavaScript, React, HTML5, CSS3, Sass, web services, browser developer tools, Git.
+
+Interests
+Travel writing and learning Japanese.
+
+=== r15
+Summary
+Full stack developer with three years at a small company, where everyone does a bit of everything. Practical and quick to pick up unfamiliar tools.
+
+Full Stack Developer, wholesale distributor (3 years)
+- Developed Node.js services and Vue.js pages for an inventory management tool.
+- Built screens for stock levels, purchase orders and supplier records.
+- Wrote the backend in Express with MongoDB as the database.
+- Comfortable with JavaScript, HTML and CSS.
+- Built one small React prototype for a proposed customer portal that was not released.
+- Deployed updates to a single virtual server and checked logs when users reported problems.
+
+Intern, web studio (6 months)
+- Built landing pages and fixed small bugs.
+
+Selected work and achievements
+- Added barcode scanning support so warehouse staff no longer typed product codes by hand.
+- Fixed a stock count error caused by two people editing the same record.
+- Built an export of purchase orders for the accounting package.
+- Sat with warehouse staff to understand their day before redesigning the receiving screen.
+- Wrote a few automated checks for the most fragile calculations.
+- Answered user questions directly and turned frequent ones into short notes.
+- Moved hard coded settings into configuration files.
+- Helped choose a replacement hosting provider and performed the move over a weekend.
+- Took over maintenance of the company website when a contractor left.
+- Keen to join a larger team with established review and testing habits.
+
+Education
+Bachelor of Science in Information Technology.
+
+Skills
+JavaScript, Node.js, Express, Vue.js, MongoDB, HTML, CSS, Git.
+
+Other
+Likes hackathons. Built a personal recipe app for family use.
+
+=== r16
+Profile
+Website builder who has spent six years helping small businesses get online. Self taught, dependable and good at translating what a client wants into something that works.
+
+Freelance WordPress Developer (6 years)
+- Customized themes and wrote small plugins for shops, clinics and tradespeople.
+- Built pages with HTML, CSS and some jQuery.
+- Managed hosting, domain setup, email and security updates for clients.
+- Added contact forms, booking widgets and basic online stores.
+- Improved search rankings with page titles, image compression and tidier structure.
+- Gave clients short training sessions so they could edit their own content.
+
+Print Shop Assistant (2 years)
+- Prepared files for printing and helped customers with layouts.
+
+Selected work and achievements
+- Rescued a shop site that had been compromised, removed the malicious files and set up updates and backups.
+- Moved a clinic's site to new hosting with no lost email.
+- Added online appointment requests for a physiotherapist, which reduced phone calls.
+- Wrote plain quotes and kept to agreed prices, with extra work discussed first.
+- Fixed pages that were hard to read on phones by adjusting layouts and font sizes.
+- Improved text contrast and added image descriptions when a client asked about accessibility.
+- Connected shop orders to a payment provider using existing plugins.
+- Kept a maintenance contract with around twenty regular clients.
+- Ran a short evening class on building a first website.
+- Currently learning more JavaScript through online tutorials.
+
+Education
+Certificate in web design.
+
+Skills
+WordPress, HTML, CSS, jQuery, some PHP, hosting control panels, client communication.
+
+Other
+Built the website for a local animal shelter as a volunteer. Keen gardener.
+
+=== r17
+Summary
+Graphic designer with eight years across branding and digital products. I like working through many rough ideas before polishing one.
+
+Senior Designer, design agency (2020 to present)
+- Designed brand identities, style guides, posters and packaging.
+- Produced mobile app mockups and clickable prototypes in Figma.
+- Worked closely with developers to hand over assets and answer layout questions.
+- Ran client workshops to agree on direction before design began.
+- Reviewed the work of two junior designers.
+
+Designer, publishing house (2016 to 2020)
+- Laid out magazines and book covers in InDesign and Illustrator.
+- Managed print deadlines and proofs.
+
+Selected work and achievements
+- Led a rebrand for a regional food company, from interviews with staff through to packaging on shelves.
+- Designed the screens for a gym booking app and tested the flow with members using a clickable prototype.
+- Built a shared library of colours, type styles and icons so work stays consistent between designers.
+- Checked colour contrast and text size on digital work and adjusted designs that failed.
+- Presented concepts to clients and explained the reasoning behind each one.
+- Managed freelance illustrators and photographers on two campaigns.
+- Prepared print ready files and worked with printers on paper and finishing.
+- Estimated project hours and kept several jobs moving at once.
+- Taught an evening introduction to layout.
+- Interested in motion design and currently learning animation basics.
+
+Education
+Bachelor of Fine Arts in Graphic Design.
+
+Skills
+Figma, Illustrator, Photoshop, InDesign, typography, colour, user interface mockups.
+
+Notes
+No programming experience.
+
+Other
+Exhibits screen prints at local art fairs.
+
+=== r18
+Summary
+Mobile developer with four years shipping apps for fitness and food delivery products. Focused on smooth interactions and predictable releases.
+
+Mobile Developer, food delivery company (2022 to present)
+- Shipped iOS and Android apps with React Native and TypeScript.
+- Consumed REST APIs for menus, orders and live delivery status.
+- Wrote component tests and a small set of end-to-end tests.
+- Managed app store submissions and staged rollouts.
+- Investigated crash reports and fixed the most frequent causes.
+
+Junior Developer, fitness app startup (2021 to 2022)
+- Built workout tracking screens and offline storage.
+- Added push notifications and in-app purchases.
+
+Selected work and achievements
+- Rebuilt the order tracking screen so updates arrive smoothly and battery use dropped.
+- Added graceful handling for poor connections, keeping the basket when the signal disappears.
+- Introduced over the air updates for small fixes, with a staged release and quick rollback.
+- Worked with designers on gestures and screen reader labels for both platforms.
+- Agreed response formats with backend developers and reported problems with clear examples.
+- Upgraded the framework across several major versions, testing on older devices.
+- Built a small internal debug menu that testers use to reproduce problems.
+- Kept build and signing settings documented so another developer can publish a release.
+- Reviewed code from two contractors.
+- Curious about web development but has not shipped a browser application professionally.
+
+Education
+Bachelor of Science in Software Engineering.
+
+Skills
+TypeScript, React Native, JavaScript, REST, Jest, Xcode, Android Studio, Git.
+
+Notes
+Limited experience with browsers, CSS or desktop web layouts.
+
+Interests
+Rock climbing and playing the guitar.
+
+=== r19
+Summary
+DevOps engineer with six years making releases boring in the best sense. I prefer infrastructure that is described in code, reviewed like code and easy to rebuild.
+
+DevOps Engineer, software-as-a-service company (2021 to present)
+- Managed several AWS accounts with Terraform modules.
+- Ran production Kubernetes clusters and handled upgrades with no customer downtime.
+- Built GitHub Actions and Argo CD pipelines from commit to deployment.
+- Set up Prometheus and Grafana alerting and removed noisy alerts.
+- Led on-call rotations and incident reviews.
+- Wrote Bash and Python scripting for routine operations.
+
+Systems Engineer, hosting provider (2019 to 2021)
+- Administered Linux servers and automated their configuration with Ansible.
+- Migrated customer workloads to cloud infrastructure.
+
+Selected work and achievements
+- Replaced hand built environments with reusable modules, so a new region can be created in hours instead of weeks.
+- Introduced progressive rollouts that halt automatically when error rates rise.
+- Cut the monthly cloud bill substantially by resizing idle capacity and setting clear ownership tags.
+- Practised restoring databases and clusters from backups and fixed the gaps each exercise revealed.
+- Tightened access permissions and moved secrets out of repositories into a managed store.
+- Shortened the build from the better part of an hour to about ten minutes with caching and parallel steps.
+- Wrote internal guides so developers can deploy and debug their own services.
+- Worked with security reviewers on patching deadlines.
+- Mentored a colleague moving from system administration into cloud work.
+
+Education
+Bachelor of Science in Computer Engineering.
+
+Certifications
+AWS Solutions Architect Associate. Certified Kubernetes Administrator.
+
+Skills
+AWS, Terraform, Kubernetes, Docker, Argo CD, Prometheus, Linux, Python, Bash.
+
+Other
+Maintains a home lab and brews coffee with unnecessary precision.
+
+=== r20
+Profile
+Site reliability engineer with five years keeping customer-facing systems available. Curious about why things fail and careful about changes made at three in the morning.
+
+Site Reliability Engineer, payments company (2022 to present)
+- Kept the payments platform available across two regions.
+- Defined service level objectives with product teams and tracked error budgets.
+- Handled incidents, coordinated the response and wrote blameless postmortems.
+- Automated server provisioning and container orchestration on Amazon's cloud.
+- Built release checks that stop a bad version before it reaches all users.
+- Did deep Linux troubleshooting of network, memory and disk problems.
+
+Operations Engineer, telecom software vendor (2020 to 2022)
+- Monitored services and responded to alerts.
+- Replaced manual deployment steps with scripted pipelines.
+- Documented recovery procedures and rehearsed them.
+
+Selected work and achievements
+- Led the response to a database saturation incident, then added limits and alerts so it could not recur the same way.
+- Removed alerts that nobody acted on and made the remaining pages point to a runbook.
+- Ran failure exercises in which one region was deliberately taken out of service.
+- Built capacity forecasts ahead of seasonal peaks in transaction volume.
+- Wrote a tool that collects the usual diagnostics at the start of an incident.
+- Advised product teams on timeouts, retries and graceful degradation.
+- Automated certificate renewal after an expiry caused an outage.
+- Reviewed new services for readiness before they took live traffic.
+- Trained engineers joining the on-call rotation and shadowed their first shifts.
+
+Education
+Bachelor of Engineering in Electronics.
+
+Skills
+Linux, EKS, infrastructure automation, delivery pipelines, observability, Python, Go.
+
+Interests
+Amateur radio and long distance walking.
+
+=== r21
+Summary
+Linux system administrator with eight years looking after on-premise infrastructure for a university and a manufacturer. Careful, thorough and protective of backups.
+
+System Administrator, university department (2019 to present)
+- Maintained on-premise Linux servers for research groups and teaching labs.
+- Managed backups and tested restores every quarter.
+- Scheduled patching and coordinated downtime with users.
+- Ran Nagios monitoring and responded to disk, memory and service alerts.
+- Automated routine chores with Bash.
+- Managed user accounts and file permissions.
+
+Junior Administrator, manufacturing company (2017 to 2019)
+- Installed servers and maintained the file and print services.
+- Kept hardware inventory and arranged warranty repairs.
+
+Selected work and achievements
+- Migrated file storage for research groups to new hardware over a holiday break with permissions preserved.
+- Discovered during a restore test that one backup job had been silently failing, and added checks on every job.
+- Wrote scripts to create and expire student accounts each term.
+- Replaced ageing servers and consolidated several onto virtual machines.
+- Kept documentation of each service, its owner and how to restart it.
+- Responded to a disk failure out of hours and recovered service before teaching began.
+- Applied security updates promptly and isolated machines that could not be patched.
+- Helped researchers install specialist software and request computing time.
+- Supervised student helpers during the summer.
+- Interested in moving toward cloud based infrastructure over the next few years.
+
+Education
+Bachelor of Science in Information Technology.
+
+Certifications
+Red Hat Certified System Administrator. Currently studying for an AWS certification.
+
+Skills
+Linux, Bash, Nagios, backups, networking basics, virtualisation with VMware.
+
+Other
+Restores old computers and helps run a repair cafe.
+
+=== r22
+Summary
+Cloud support associate with two years helping customers solve problems on Amazon's platform. Enjoys digging into logs and explaining the fix clearly.
+
+Cloud Support Associate, managed services provider (2 years)
+- Helped customers troubleshoot EC2 instances, S3 storage and IAM permissions.
+- Reviewed logs and metrics to find the cause of outages and slowdowns.
+- Escalated complex cases to senior engineers with clear notes.
+- Wrote knowledge base articles for recurring problems.
+- Built practice infrastructure with Terraform in a lab environment.
+- Familiar with Jenkins pipelines from supporting customer builds.
+
+Call Centre Agent, utility company (1 year)
+- Answered billing questions and logged complaints.
+
+Selected work and achievements
+- Helped a customer whose storage was publicly readable to lock it down and review other buckets.
+- Traced repeated instance failures to a full disk caused by unrotated logs.
+- Explained an unexpected bill by finding forgotten resources and suggested budget alerts.
+- Ran onboarding calls for new customers and recorded their setup.
+- Kept response times within agreed targets during a busy quarter.
+- Used the lab to practise creating networks, virtual machines and permissions from templates.
+- Suggested improvements to the ticket categories so trends are easier to spot.
+- Worked alternate weekend shifts.
+- Received positive customer comments for clear follow up.
+- Aiming for an associate level architecture certification next.
+
+Education
+Associate degree in Computer Networking.
+
+Certifications
+AWS Cloud Practitioner.
+
+Skills
+AWS basics, IAM, networking, Linux command line, ticket handling, written communication.
+
+Interests
+Home automation and football.
+
+=== r23
+Summary
+Network technician with six years installing and maintaining office and warehouse networks. Practical, safety conscious and comfortable working on site.
+
+Network Technician, IT services company (2020 to present)
+- Installed routers, switches, wireless access points and structured cabling.
+- Configured firewalls and VPNs for branch offices.
+- Responded to outage tickets and traced faults to hardware or configuration.
+- Updated network diagrams and asset records after each visit.
+- Advised small clients on replacing ageing equipment.
+
+Field Installer, broadband provider (2018 to 2020)
+- Installed customer equipment and tested line quality.
+- Recorded completed jobs on a handheld system.
+
+Selected work and achievements
+- Planned and installed wireless coverage for a warehouse, moving access points after measuring dead spots.
+- Replaced a failed switch out of hours so a clinic could open on time.
+- Separated guest traffic from office traffic for several small businesses.
+- Set up remote access for staff who began working from home.
+- Kept spare equipment configured and labelled for quick swaps.
+- Explained problems and costs to business owners without jargon.
+- Followed safety procedures for ladder and ceiling work.
+- Trained an apprentice on cable termination and testing.
+- Raised recurring faults with the internet provider and saw them through to a fix.
+- Recorded every change so the next technician can see what was done.
+
+Education
+Diploma in Electronics and Telecommunications.
+
+Certifications
+Cisco CCNA.
+
+Skills
+TCP/IP, VLANs, firewalls, VPN, cabling, fault finding, customer visits.
+
+Other
+Holds a clean driving licence and volunteers setting up networks for community events.
+
+=== r24
+Summary
+IT project manager with ten years delivering infrastructure and software programmes. Good at keeping many parties informed and at raising risks early.
+
+Project Manager, financial services firm (2019 to present)
+- Coordinated a multi-year cloud migration programme.
+- Tracked budgets, risks, dependencies and vendor contracts.
+- Organised the work of teams using AWS, Kubernetes and CI/CD.
+- Reported progress to the steering committee each month.
+- Negotiated timelines between application owners and operations.
+
+Project Coordinator, consultancy (2015 to 2019)
+- Scheduled resources and maintained plans for client engagements.
+- Took minutes, followed up actions and prepared status reports.
+
+Selected work and achievements
+- Planned the move of dozens of applications in waves, agreeing cutover weekends with each owner.
+- Escalated a vendor delay early enough to reorder the plan and keep the data centre exit date.
+- Set up a single risk and decision log used by all workstreams.
+- Ran go or no go meetings with clear criteria and a named person for rollback.
+- Managed a budget of several million and explained variances to finance.
+- Organised training plans so operations staff could support the new platforms.
+- Gathered status from engineering leads and turned it into a one page summary for directors.
+- Closed two decommissioning contracts and confirmed data had been destroyed properly.
+- Facilitated retrospectives after difficult releases.
+- Relies on technical leads for design and implementation decisions.
+
+Education
+Bachelor of Business Studies.
+
+Certifications
+PMP. Certified Scrum Master.
+
+Skills
+Planning, budgeting, stakeholder management, risk logs, Jira, vendor management.
+
+Notes
+Did not do hands-on engineering work.
+
+Interests
+Sailing and amateur theatre.
+
+=== r25
+Summary
+Technical recruiter with four years hiring engineers at growing companies. I learn enough about each role to have a real conversation and I keep candidates informed, including when the answer is no.
+
+Technical Recruiter, software company (2022 to present)
+- Ran full-cycle hiring for backend, data and infrastructure roles.
+- Sourced candidates on LinkedIn and GitHub with tailored messages.
+- Ran phone screens and summarised fit for hiring managers.
+- Kept Greenhouse up to date and reported on pipeline health.
+- Coached hiring managers on structured interviews.
+- Negotiated and closed offers. Filled 60 engineering positions.
+
+Recruiting Coordinator, consulting firm (2021 to 2022)
+- Scheduled interviews across time zones and collected feedback.
+- Improved the candidate email templates and onboarding handover.
+
+Selected work and achievements
+- Partnered with engineering leads to rewrite job adverts around the actual work, which improved the quality of applicants.
+- Introduced scorecards so interviewers assess the same things and give feedback within a day.
+- Built talent pools for hard to fill infrastructure roles and kept in touch over several months.
+- Reported weekly on where candidates dropped out and changed a slow stage of the process.
+- Calibrated with hiring managers after the first few interviews for each new role.
+- Handled counter offers and relocation questions honestly.
+- Ran two recruiting events and a referral drive.
+- Asked rejected candidates for feedback and acted on recurring complaints.
+- Trained a new coordinator on the tracking system and scheduling.
+
+Education
+Bachelor of Arts in Psychology.
+
+Skills
+Sourcing, screening, applicant tracking, offer negotiation, employer branding.
+
+Other
+Hosts a monthly career advice session for new graduates.
+
+=== r26
+Profile
+Talent acquisition partner who enjoys finding people who were not looking and showing them why a role is worth a conversation.
+
+Talent Acquisition Partner, fintech startup (3 years)
+- Found and hired software developers for product and platform teams.
+- Reached out to people who were not job hunting through referrals, communities and direct messages.
+- Assessed fit in first conversations and managed expectations on salary.
+- Organized interview loops with team leads and collected feedback quickly.
+- Got candidates to accept offers and stayed in touch until their start date.
+- Built a simple tracking process before the company bought a hiring system.
+
+Customer Success Associate, payments company (2 years)
+- Onboarded new business clients and answered product questions.
+
+Selected work and achievements
+- Hired the first platform and security engineers, working with founders to define what each role needed.
+- Wrote outreach that described the problems candidates would work on, not a list of buzzwords.
+- Kept a spreadsheet of promising people and revisited them when new roles opened.
+- Trained team leads to run consistent interviews and to avoid questions that do not predict performance.
+- Reduced the time from first conversation to offer by combining interview stages.
+- Gathered salary information and advised leadership on where offers were falling short.
+- Represented the company at meetups and university events.
+- Managed two external agencies and ended one that sent unsuitable profiles.
+- Supported new hires through their first weeks.
+
+Education
+Bachelor of Commerce.
+
+Skills
+Candidate outreach, interviewing, relationship building, hiring plans, communication.
+
+Interests
+Salsa dancing and volunteering at a career fair for school leavers.
+
+=== r27
+Summary
+Energetic agency recruiter with two years filling roles quickly. Used to targets, long call lists and changing client demands.
+
+Recruitment Consultant, staffing agency (2 years)
+- Placed warehouse operatives and administrative staff with local employers.
+- Screened high volumes of applicants by phone.
+- Wrote and posted adverts on job boards.
+- Managed client accounts and visited sites to understand requirements.
+- Checked right-to-work documents and references.
+- Kept candidate records in the Bullhorn ATS.
+
+Retail Supervisor, clothing store (2 years)
+- Hired and scheduled seasonal staff and ran the shop floor.
+
+Selected work and achievements
+- Regularly filled urgent shift requests at short notice from a maintained list of available workers.
+- Exceeded placement targets in three of the last four quarters.
+- Resolved attendance and conduct issues raised by client supervisors.
+- Visited warehouses to explain the work honestly to candidates and reduce early leavers.
+- Developed two new client accounts through calls and site visits.
+- Ran group registration sessions with identity and safety checks.
+- Updated availability and notes in the database after every contact.
+- Covered the front desk and payroll queries when colleagues were away.
+- Trained a new consultant on screening calls.
+- Interested in moving into an in-house role with fewer, longer term vacancies.
+
+Education
+High school diploma and a certificate in business administration.
+
+Skills
+Cold calling, screening, job advertising, account management, Bullhorn.
+
+Other
+Plays netball and helps organise the club's annual fundraiser.
+
+=== r28
+Summary
+HR generalist with six years supporting employees and managers in mid-sized organisations. Discreet, fair and knowledgeable about policy.
+
+HR Generalist, logistics company (2020 to present)
+- Handled onboarding, contracts and right-to-work checks.
+- Answered payroll and benefits questions.
+- Advised managers on employee relations, absence and performance matters.
+- Assisted with interview scheduling for some engineering openings.
+- Updated the employee handbook and ran induction sessions.
+- Maintained records in the HR information system.
+
+HR Assistant, care provider (2018 to 2020)
+- Prepared offer letters and kept personnel files.
+- Organised training attendance records.
+
+Selected work and achievements
+- Led the move from paper files to the HR information system and checked records for errors.
+- Rewrote the absence policy in plain language and briefed managers on it.
+- Supported managers through disciplinary and grievance meetings, keeping careful notes.
+- Ran exit interviews and summarised recurring themes for leadership.
+- Coordinated the annual benefits renewal and answered staff questions.
+- Organised right-to-work rechecks before documents expired.
+- Booked rooms, sent invitations and collected interviewer availability when hiring was busy.
+- Prepared headcount and turnover figures for monthly meetings.
+- Delivered induction sessions for warehouse and office starters.
+- Member of the health and safety committee.
+
+Education
+Bachelor of Arts in Human Resource Management.
+
+Skills
+Employment policy, onboarding, employee relations, benefits administration, record keeping.
+
+Other
+Trained mental health first aider and member of the staff wellbeing committee.
+
+=== r29
+Summary
+Executive assistant with five years supporting senior leaders in technology companies. Anticipates problems and keeps a calendar that actually works.
+
+Executive Assistant to the Chief Technology Officer (3 years)
+- Managed calendars, travel and expenses.
+- Prepared meeting agendas and took notes and actions.
+- Scheduled engineering interviews and sent offer paperwork.
+- Organized the department offsite and the all-hands meetings.
+- Handled confidential information about hiring and pay.
+
+Administrative Assistant, architecture practice (2 years)
+- Ran the front desk, ordered supplies and formatted proposals.
+
+Selected work and achievements
+- Protected blocks of focus time and rearranged meetings across several time zones when priorities shifted.
+- Prepared briefing packs before board meetings and followed up on actions.
+- Coordinated interview days, greeted candidates and made sure panels arrived on time.
+- Processed purchase requests and software renewals for the technology department.
+- Drafted internal announcements for review.
+- Planned a company offsite for sixty people, including travel, venue and budget.
+- Set up new joiners in the calendar and arranged introductions.
+- Kept a tidy shared archive of minutes and decisions.
+- Covered for the chief executive's assistant during leave.
+- Trusted with sensitive information about reorganisations before announcements.
+
+Education
+Diploma in Office Management.
+
+Skills
+Scheduling, travel planning, minute taking, document preparation, discretion.
+
+Other
+Organizes a local choir's concerts and tours.
+
+=== r30
+Summary
+Engineering manager with nine years in software, the last five leading teams. I care about hiring well, giving useful feedback and protecting time for quality.
+
+Engineering Manager, education technology company (2021 to present)
+- Led a team of eight developers building a learning platform.
+- Wrote job descriptions, interviewed candidates and hired 20 engineers.
+- Ran performance reviews and promotion cases.
+- Planned the roadmap with product management and reported delivery risks early.
+- Introduced an incident review process.
+
+Senior Java Developer, telecom company (2017 to 2021)
+- Built backend services in Java for billing and account management.
+- Designed APIs and relational database changes.
+- Mentored newer developers and led code reviews.
+
+Selected work and achievements
+- Reorganised the team around two product areas so ownership was clear and handovers fell.
+- Coached one developer into a technical lead role and supported another through a performance plan.
+- Protected a fixed share of each cycle for maintenance and upgrades.
+- Redesigned the interview process with structured questions and a shared marking scheme.
+- Worked with recruiters to describe roles accurately and to respond to candidates quickly.
+- Negotiated scope with product leadership when deadlines were unrealistic.
+- Stepped in on design reviews but leaves daily coding to the team.
+- Set up a budget for conferences and study time.
+- Facilitated retrospectives and followed up on the agreed changes.
+
+Education
+Bachelor of Science in Computer Science.
+
+Skills
+People management, hiring, planning, Java, system design, stakeholder communication.
+
+Interests
+Chess and mentoring through a professional association.
