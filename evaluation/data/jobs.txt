@@ -1,0 +1,24 @@
+=== backend dev
+Backend Engineer (Python)
+We need an engineer to build and run the APIs behind our product.
+Requirements: 3+ years of Python in production; REST API design with Django, Flask or FastAPI; relational databases such as PostgreSQL; Docker; deploying to a cloud provider; writing automated tests.
+
+=== data_sci dev
+Data Scientist
+Help product teams make decisions from data and ship predictive models.
+Requirements: 2+ years in data science; Python and SQL; supervised machine learning; statistics and experiment design (A/B testing); communicating results to non-technical stakeholders.
+
+=== frontend dev
+Frontend Developer
+Build the web interface our customers use every day.
+Requirements: 3+ years with JavaScript or TypeScript; React; HTML and CSS; accessibility and responsive design; consuming REST or GraphQL APIs; component testing.
+
+=== devops test
+DevOps Engineer
+Own our infrastructure and release process.
+Requirements: AWS; infrastructure as code with Terraform; Kubernetes; CI/CD pipelines; Linux administration; monitoring and incident response; scripting.
+
+=== recruiter test
+Technical Recruiter
+Hire engineers for a growing company.
+Requirements: 2+ years of full-cycle recruiting for technical roles; sourcing passive candidates; screening; managing an applicant tracking system; partnering with hiring managers; closing offers.
