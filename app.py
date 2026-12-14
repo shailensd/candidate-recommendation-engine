@@ -202,6 +202,10 @@ if st.button("🚀 Recommend Candidates"):
 if 'results' in st.session_state:
     df = st.session_state.results
     st.subheader("👑 Top Candidates")
+    st.caption(
+        "Ranked by keyword match and semantic similarity combined. "
+        "The score shows semantic similarity only, so it may not fall in rank order."
+    )
 
     for _, row in df.head(5).iterrows():
         st.markdown(f"""

@@ -193,9 +193,11 @@ def test_full_pipeline():
     try:
         from engine.recommender import process_candidates
         
-        # Mock the embedding model
+        # Mock the embedding model (short texts, so each resume is one chunk)
         mock_model = Mock()
-        mock_model.encode.return_value = [[0.1, 0.2, 0.3], [0.4, 0.5, 0.6], [0.7, 0.8, 0.9]]
+        mock_model.max_seq_length = 256
+        mock_model.tokenizer.side_effect = lambda text, **_: {"offset_mapping": [(0, len(text))]}
+        mock_model.encode.side_effect = lambda texts, **_: [[0.1, 0.2, 0.3] for _ in texts]
         
         # Mock the summarizer
         with patch('engine.recommender.generate_summary') as mock_summary:

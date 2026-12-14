@@ -146,9 +146,9 @@ candidate_recommendation_engine/
 1. **Text Extraction**: Parse resumes from PDF/DOCX files
 2. **Information Extraction**: Extract name, email, phone
 3. **Duplicate Detection**: Remove duplicate candidates
-4. **Embedding Generation**: Convert text to vectors
-5. **Similarity Calculation**: Compute cosine similarity
-6. **Ranking**: Sort candidates by similarity score
+4. **Embedding Generation**: Convert text to vectors, splitting long resumes into overlapping chunks
+5. **Similarity Calculation**: Average cosine similarity across a resume's chunks, and BM25 keyword match
+6. **Ranking**: Fuse the two rankings (see [evaluation](evaluation/README.md))
 7. **Summary Generation**: AI-generated fit explanations
 
 ### Performance
