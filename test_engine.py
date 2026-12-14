@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Comprehensive test script for the Candidate Recommendation Engine
-Tests all functionality including duplicate detection, file processing, similarity scoring, and summary generation.
+Tests all functionality including duplicate detection, file processing, similarity scoring, and interview questions.
 """
 
 import os
@@ -24,7 +24,7 @@ def test_imports():
     try:
         from engine.parser import extract_text_from_pdf, extract_text_from_docx, clean_text, extract_candidate_info
         from engine.similarity import generate_embeddings, calculate_similarity
-        from engine.summarizer import generate_summary
+        from engine.questions import generate_questions
         from engine.recommender import process_candidates, detect_duplicates, generate_content_hash
         from ml_utils.embedding_model import load_embedding_model
         print("✅ All imports successful")
@@ -199,53 +199,81 @@ def test_full_pipeline():
         mock_model.tokenizer.side_effect = lambda text, **_: {"offset_mapping": [(0, len(text))]}
         mock_model.encode.side_effect = lambda texts, **_: [[0.1, 0.2, 0.3] for _ in texts]
         
-        # Mock the summarizer
-        with patch('engine.recommender.generate_summary') as mock_summary:
-            mock_summary.return_value = "This candidate shows good potential for the role."
+        # Test data
+        job_description = "We are looking for a Software Engineer with Python experience."
+        uploaded_files = []  # No files for this test
+        manual_texts = [
+            """
+            John Doe
+            Software Engineer
+            john.doe@example.com
+            (123) 456-7890
             
-            # Test data
-            job_description = "We are looking for a Software Engineer with Python experience."
-            uploaded_files = []  # No files for this test
-            manual_texts = [
-                """
-                John Doe
-                Software Engineer
-                john.doe@example.com
-                (123) 456-7890
-                
-                Experience:
-                - 5 years in Python development
-                - React, JavaScript, Node.js
-                """,
-                """
-                Jane Smith
-                Data Scientist
-                jane.smith@example.com
-                (987) 654-3210
-                
-                Experience:
-                - 3 years in data science
-                - Python, R, SQL
-                """
-            ]
+            Experience:
+            - 5 years in Python development
+            - React, JavaScript, Node.js
+            """,
+            """
+            Jane Smith
+            Data Scientist
+            jane.smith@example.com
+            (987) 654-3210
             
-            # Process candidates
-            df, duplicate_info = process_candidates(mock_model, job_description, uploaded_files, manual_texts)
+            Experience:
+            - 3 years in data science
+            - Python, R, SQL
+            """
+        ]
+        
+        # Process candidates
+        df, duplicate_info = process_candidates(mock_model, job_description, uploaded_files, manual_texts)
+        
+        # Check results
+        assert not df.empty, "DataFrame should not be empty"
+        assert len(df) == 2, f"Expected 2 candidates, got {len(df)}"
+        assert "Name" in df.columns, "DataFrame should have Name column"
+        assert "Email" in df.columns, "DataFrame should have Email column"
+        assert "Similarity Score" in df.columns, "DataFrame should have Similarity Score column"
+        assert "Resume Text" in df.columns, "DataFrame should keep resume text for questions"
             
-            # Check results
-            assert not df.empty, "DataFrame should not be empty"
-            assert len(df) == 2, f"Expected 2 candidates, got {len(df)}"
-            assert "Name" in df.columns, "DataFrame should have Name column"
-            assert "Email" in df.columns, "DataFrame should have Email column"
-            assert "Similarity Score" in df.columns, "DataFrame should have Similarity Score column"
-            assert "AI Summary" in df.columns, "DataFrame should have AI Summary column"
-            
-            print("✅ Full pipeline working correctly")
-            print(f"   - Processed {len(df)} candidates")
-            print(f"   - Found {len(duplicate_info)} duplicates")
-            return True
+        print("✅ Full pipeline working correctly")
+        print(f"   - Processed {len(df)} candidates")
+        print(f"   - Found {len(duplicate_info)} duplicates")
+        return True
     except Exception as e:
         print(f"❌ Full pipeline test failed: {e}")
+        return False
+
+def test_interview_questions():
+    """Test question generation with a stand-in for Gemini."""
+    print("\n🔍 Testing interview questions...")
+    try:
+        from engine.questions import QuestionError, generate_questions, redact_contacts
+
+        redacted = redact_contacts("a.b@example.com, +1 (555) 123-4567, worked 2019 - 2021")
+        assert "example.com" not in redacted and "555" not in redacted, redacted
+        assert "2019 - 2021" in redacted, "Year ranges should be kept"
+
+        client = Mock()
+        client.models.generate_content.return_value.text = (
+            '[{"question": "Q", "why_ask": "W", "good_answer": "G", "red_flags": "R"}]'
+        )
+        result = generate_questions("Python job", "Resume, a.b@example.com", "non_domain", client)
+        assert result == [{"question": "Q", "why_ask": "W", "good_answer": "G", "red_flags": "R"}]
+        prompt = client.models.generate_content.call_args.kwargs["contents"]
+        assert "no background" in prompt and "a.b@example.com" not in prompt
+
+        client.models.generate_content.return_value.text = "not json"
+        try:
+            generate_questions("Python job", "Resume", "domain", client)
+            raise AssertionError("Bad output should raise QuestionError")
+        except QuestionError:
+            pass
+
+        print("✅ Interview questions working correctly")
+        return True
+    except Exception as e:
+        print(f"❌ Interview questions test failed: {e}")
         return False
 
 def test_error_handling():
@@ -286,6 +314,7 @@ def main():
         ("Similarity Calculation", test_similarity_calculation),
         ("Full Pipeline", test_full_pipeline),
         ("Error Handling", test_error_handling),
+        ("Interview Questions", test_interview_questions),
     ]
     
     passed = 0
