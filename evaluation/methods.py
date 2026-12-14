@@ -97,4 +97,16 @@ def rerank(job, resumes, top_n=20):
     return final
 
 
-METHODS = {"bm25": bm25, "minilm": minilm, "minilm-max": minilm_max, "minilm-mean": minilm_mean, "rerank": rerank}
+def hybrid(job, resumes, k=60):
+    """Reciprocal rank fusion of bm25 and minilm_mean. It combines ranks rather
+    than raw scores, so the two scales need no normalizing and no weight tuning."""
+    fused = [0.0] * len(resumes)
+    for method in (bm25, minilm_mean):
+        scores = method(job, resumes)
+        ranked = sorted(range(len(resumes)), key=lambda i: -scores[i])
+        for position, i in enumerate(ranked, start=1):
+            fused[i] += 1 / (k + position)
+    return fused
+
+
+METHODS = {"bm25": bm25, "minilm": minilm, "minilm-max": minilm_max, "minilm-mean": minilm_mean, "rerank": rerank, "hybrid": hybrid}
