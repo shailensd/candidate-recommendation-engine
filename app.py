@@ -70,7 +70,7 @@ def auth_screen(db: DatabaseManager) -> None:
                     else:
                         st.error("Invalid username/password, or account disabled.")
 
-            st.caption("Demo accounts: `admin` / `Admin@123`, `demo` / `Demo@123`")
+            st.caption("Demo account: `demo` / `Demo@123`")
 
         with signup_tab:
             with st.form("signup_form", clear_on_submit=False):
