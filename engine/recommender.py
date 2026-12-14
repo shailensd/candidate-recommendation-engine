@@ -10,10 +10,7 @@ from engine.parser import (
     extract_candidate_info
 )
 
-from engine.similarity import (
-    generate_embeddings,
-    calculate_similarity
-)
+from engine.ranking import hybrid_rank
 
 from engine.summarizer import generate_summary
 
@@ -153,8 +150,8 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
     Main pipeline for candidate recommendation:
     1. Extract text from resumes (PDF/DOCX/manual input)
     2. Remove duplicates
-    3. Generate embeddings using provided model
-    4. Calculate similarity scores
+    3. Score by embedding similarity (in chunks) and by BM25 keyword match
+    4. Fuse the two rankings
     5. Sort and rank candidates
     6. Generate AI summaries for top matches
     
@@ -182,6 +179,7 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
                     "email": info["email"],
                     "phone": info["phone"],
                     "text": clean_text(text),
+                    "raw_text": text,
                     "source": "file"
                 })
 
@@ -195,6 +193,7 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
                 "email": info["email"],
                 "phone": info["phone"],
                 "text": clean_text(text),
+                "raw_text": text,
                 "source": "manual"
             })
 
@@ -214,13 +213,10 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
         logger.warning("No unique candidates remaining after duplicate removal.")
         return pd.DataFrame(), duplicate_info
 
-    # Generate embeddings for job and resumes
-    job_embedding = generate_embeddings(model, [job_description])[0]
-    resume_texts = [c["text"] for c in unique_candidates]
-    resume_embeddings = generate_embeddings(model, resume_texts)
-
-    # Calculate similarity scores
-    similarity_scores = calculate_similarity(job_embedding, resume_embeddings)
+    # Order by keyword + semantic fusion; show semantic similarity as the score
+    fused_scores, similarity_scores = hybrid_rank(
+        model, job_description, [c["raw_text"] for c in unique_candidates]
+    )
 
     # Build results with scores and status
     results = []
@@ -238,12 +234,13 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
             "Status Class": status_class,
             "AI Summary": "",  # Will be filled for top 5
             "Source": candidate["source"],
-            "text": candidate["text"]  # Keep for summary generation
+            "text": candidate["text"],  # Keep for summary generation
+            "Fused Score": fused_scores[i]
         })
 
     # Sort by similarity score (descending)
     try:
-        df = pd.DataFrame(results).sort_values("Similarity Score", ascending=False).reset_index(drop=True)
+        df = pd.DataFrame(results).sort_values("Fused Score", ascending=False).reset_index(drop=True)
         df["Rank"] = df.index + 1
     except Exception as e:
         logger.error(f"Error sorting DataFrame: {e}")
@@ -260,6 +257,6 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
             df.at[i, "AI Summary"] = summary
 
     # Clean up and return results
-    df = df.drop(columns=["text"])
+    df = df.drop(columns=["text", "Fused Score"])
     
     return df, duplicate_info
