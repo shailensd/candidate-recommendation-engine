@@ -11,7 +11,7 @@ This application was built to meet the following requirements:
 - ✅ Compute **cosine similarity** between job and each resume
 - ✅ Display the **top 5-10 most relevant candidates** with:
   - Name/ID and similarity score
-  - **BONUS**: AI-generated summary describing candidate fit
+  - **BONUS**: AI-suggested interview questions for each candidate
 
 **Technology Stack**: Streamlit, Python, Sentence Transformers, Google Gemini API
 
@@ -20,7 +20,7 @@ This application was built to meet the following requirements:
 This application helps recruiters and hiring managers quickly identify the best candidates for job openings by:
 - Analyzing job descriptions and candidate resumes
 - Computing semantic similarity using embeddings
-- Generating AI-powered summaries explaining candidate fit
+- Suggesting interview questions, including for recruiters new to the field
 - Detecting and handling duplicate candidates automatically
 
 ## ✨ Features
@@ -32,11 +32,10 @@ This application helps recruiters and hiring managers quickly identify the best 
 - ✅ **Embedding Generation** - Using Sentence Transformers
 - ✅ **Cosine Similarity** - Semantic matching between job and resumes
 - ✅ **Top 5-10 Candidates** - Ranked by relevance score
-- ✅ **AI-Generated Summaries** - Explaining why each candidate is a good fit
+- ✅ **Interview Questions** - Built around gaps between the job and the resume, in plain-language or technical mode, with what a good answer and warning signs sound like
 
 ### Advanced Features
 - 🔍 **Duplicate Detection** - Identifies and removes duplicate candidates
-- 📊 **Visual Analytics** - Interactive charts showing candidate scores
 - 📥 **CSV Export** - Download results for further analysis
 - 🔐 **User Authentication** - Simple login system
 - 🎨 **Modern UI** - Clean, responsive Streamlit interface
@@ -45,7 +44,7 @@ This application helps recruiters and hiring managers quickly identify the best 
 
 ### Prerequisites
 - Python 3.8+
-- Google Gemini API key (for AI summaries)
+- Google Gemini API key (only for interview questions; ranking works without it)
 
 ### Installation
 
@@ -86,7 +85,7 @@ This application helps recruiters and hiring managers quickly identify the best 
 2. **Enter Job Description** in the text area
 3. **Upload Resumes** (PDF/DOCX) or enter manually
 4. **Click "Recommend Candidates"** to analyze
-5. **View Results** with AI-generated summaries
+5. **View Results** and generate interview questions for a candidate
 6. **Download CSV** for further analysis
 
 ## 🏗️ Architecture
@@ -99,7 +98,7 @@ candidate_recommendation_engine/
 │   ├── parser.py         # Resume text extraction & parsing
 │   ├── recommender.py    # Main recommendation logic
 │   ├── similarity.py     # Embedding & similarity calculation
-│   └── summarizer.py     # AI summary generation
+│   └── questions.py      # Interview question generation
 ├── ml_utils/             # Machine learning utilities
 │   └── embedding_model.py # Sentence transformer model
 ├── test_engine.py        # Comprehensive test suite
@@ -126,20 +125,19 @@ candidate_recommendation_engine/
 - Computes cosine similarity between job and resumes
 - Handles batch processing efficiently
 
-#### 4. **Summarizer (`engine/summarizer.py`)**
-- Generates AI-powered candidate summaries
-- Uses Google Gemini 2.5 Flash API
-- Provides fallback summaries if API fails
+#### 4. **Questions (`engine/questions.py`)**
+- Suggests 5 interview questions per candidate with Google Gemini 2.5 Flash
+- Plain-language and technical modes
+- Explains why to ask, what a good answer sounds like and the warning signs
 
 ## 🔧 Technical Details
 
 ### Technologies Used
 - **Frontend**: Streamlit (Python web framework)
 - **NLP**: Sentence Transformers (all-MiniLM-L6-v2)
-- **AI Summaries**: Google Gemini 2.5 Flash API
+- **Interview Questions**: Google Gemini 2.5 Flash API
 - **File Processing**: pdfplumber, python-docx
 - **Data Processing**: Pandas, NumPy, Scikit-learn
-- **Visualization**: Plotly
 - **Auth + DB**: SQLite + SQLAlchemy + Passlib (PBKDF2-SHA256)
 
 ### Algorithm
@@ -149,7 +147,7 @@ candidate_recommendation_engine/
 4. **Embedding Generation**: Convert text to vectors, splitting long resumes into overlapping chunks
 5. **Similarity Calculation**: Average cosine similarity across a resume's chunks, and BM25 keyword match
 6. **Ranking**: Fuse the two rankings (see [evaluation](evaluation/README.md))
-7. **Summary Generation**: AI-generated fit explanations
+7. **Interview Questions**: Generated on request for a chosen candidate
 
 ### Performance
 - **Processing Speed**: ~2-5 seconds per resume
@@ -181,15 +179,15 @@ python test_engine.py
 
 The application provides:
 - **Ranked candidate list** with similarity scores
-- **AI-generated summaries** explaining candidate fit
-- **Visual charts** showing score distribution
+- **Interview questions** for the top candidates, on request
 - **Duplicate detection** warnings
 - **CSV export** for further analysis
 
 ## 🔒 Security & Privacy
 
-- **Local Processing**: All data processed locally
-- **No Data Storage**: No candidate data is stored
+- **Local Ranking**: Parsing and ranking run locally
+- **Gemini**: Generating questions sends the job description and that resume to Google, with email addresses and phone numbers removed
+- **Storage**: Resumes are not saved; the local database holds user accounts
 - **API Security**: Secure API key management
 - **Session Management**: Automatic session cleanup
 

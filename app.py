@@ -1,13 +1,18 @@
 import streamlit as st
 import pandas as pd
-import plotly.express as px
+import html
 import logging
+import re
 from datetime import datetime
+from dotenv import load_dotenv
 
 # Import modular components
 from ml_utils.embedding_model import load_embedding_model
+from engine.questions import QuestionError, generate_questions
 from engine.recommender import process_candidates
 from database import DatabaseManager
+
+load_dotenv()
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -92,6 +97,29 @@ def auth_screen(db: DatabaseManager) -> None:
                             st.success(msg + " You can now log in.")
                         else:
                             st.error(msg)
+
+
+def plain(text: str) -> str:
+    # Show model output as text, so it cannot add links or images to the page.
+    return re.sub(r"([\\`*_{}\[\]()<>#+!|~$-])", r"\\\1", text)
+
+
+def show_questions(row, mode: str) -> None:
+    key = (row["Candidate ID"], mode)
+    saved = st.session_state.setdefault("questions", {})
+    if st.button("💬 Suggest interview questions", key=f"ask_{key[0]}"):
+        with st.spinner("Writing questions..."):
+            try:
+                saved[key] = generate_questions(
+                    st.session_state.results_job, row["Resume Text"], mode
+                )
+            except QuestionError as e:
+                st.error(str(e))
+    for number, q in enumerate(saved.get(key, []), start=1):
+        with st.expander(f"{number}. {plain(q['question'])}"):
+            st.markdown(f"**Why ask:** {plain(q['why_ask'])}")
+            st.markdown(f"**A good answer:** {plain(q['good_answer'])}")
+            st.markdown(f"**Warning signs:** {plain(q['red_flags'])}")
 
 
 db = get_db()
@@ -188,8 +216,10 @@ if st.button("🚀 Recommend Candidates"):
             
             # Store results and CSV data
             st.session_state.results = df
+            st.session_state.results_job = job_description
+            st.session_state.questions = {}
             st.session_state.duplicate_info = duplicate_info
-            st.session_state.csv_data = df.to_csv(index=False)
+            st.session_state.csv_data = df.drop(columns=["Resume Text"]).to_csv(index=False)
             st.success("✅ Recommendations generated!")
             
             # Show duplicate information if any
@@ -207,29 +237,34 @@ if 'results' in st.session_state:
         "The score shows semantic similarity only, so it may not fall in rank order."
     )
 
+    mode_labels = {
+        "non_domain": "I don't know this field well (plain language)",
+        "domain": "I know this field (technical depth)",
+    }
+    mode = st.radio(
+        "Interview questions for",
+        list(mode_labels),
+        format_func=mode_labels.get,
+        horizontal=True,
+    )
+    st.caption(
+        "Generating questions sends the job description and that resume to Google Gemini, "
+        "with email addresses and phone numbers removed."
+    )
+
     for _, row in df.head(5).iterrows():
+        # Name, email and phone come from the uploaded resume, so escape them.
+        safe = {k: html.escape(str(row[k])) for k in ("Name", "Email", "Phone")}
         st.markdown(f"""
             <div class="candidate-card">
-            <h4>#{row['Rank']} - {row['Name']}</h4>
-            <p><strong>Email:</strong> {row['Email']}</p>
-            <p><strong>Phone:</strong> {row['Phone']}</p>
+            <h4>#{row['Rank']} - {safe['Name']}</h4>
+            <p><strong>Email:</strong> {safe['Email']}</p>
+            <p><strong>Phone:</strong> {safe['Phone']}</p>
             <p><strong>Score:</strong> {row['Similarity Score']}</p>
             <p><strong>Status:</strong> <span class="{row['Status Class']}">{row['Status']}</span></p>
-            <p><strong>Summary:</strong> {row['AI Summary']}</p>
             </div>
         """, unsafe_allow_html=True)
-
-    # Visualization: Top Candidate Scores
-    st.subheader("📊 Top Candidate Scores")
-    fig_bar = px.bar(
-        df.head(10),
-        x='Name',
-        y='Similarity Score',
-        color='Similarity Score',
-        color_continuous_scale='blues',
-        title='Top 10 Candidates by Similarity Score'
-    )
-    st.plotly_chart(fig_bar, use_container_width=True)
+        show_questions(row, mode)
 
     # Download CSV
     if 'csv_data' in st.session_state:

@@ -12,7 +12,6 @@ from engine.parser import (
 
 from engine.ranking import hybrid_rank
 
-from engine.summarizer import generate_summary
 
 logger = logging.getLogger(__name__)
 
@@ -153,7 +152,6 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
     3. Score by embedding similarity (in chunks) and by BM25 keyword match
     4. Fuse the two rankings
     5. Sort and rank candidates
-    6. Generate AI summaries for top matches
     
     Returns (DataFrame_with_ranked_candidates, duplicate_info)
     """
@@ -232,9 +230,8 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
             "Similarity Score": round(score, 4),
             "Status": status,
             "Status Class": status_class,
-            "AI Summary": "",  # Will be filled for top 5
             "Source": candidate["source"],
-            "text": candidate["text"],  # Keep for summary generation
+            "Resume Text": candidate["raw_text"],  # For interview questions
             "Fused Score": fused_scores[i]
         })
 
@@ -247,16 +244,7 @@ def process_candidates(model, job_description, uploaded_files, manual_texts):
         df = pd.DataFrame(results)
         df["Rank"] = range(1, len(df) + 1)
 
-    # Generate AI summaries for top 5 candidates
-    top_candidates_count = min(5, len(df))
-    for i in range(top_candidates_count):
-        if i < len(df):
-            candidate_text = df.iloc[i]["text"]
-            score = df.iloc[i]["Similarity Score"]
-            summary = generate_summary(job_description, candidate_text, score)
-            df.at[i, "AI Summary"] = summary
-
     # Clean up and return results
-    df = df.drop(columns=["text", "Fused Score"])
+    df = df.drop(columns=["Fused Score"])
     
     return df, duplicate_info
