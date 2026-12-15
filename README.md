@@ -1,6 +1,6 @@
 # 🧠 Candidate Recommendation Engine
 
-A sophisticated AI-powered candidate recommendation system that matches job descriptions with candidate resumes using advanced NLP techniques.
+Ranks candidate resumes against a job description and suggests interview questions for the top candidates.
 
 ## 📋 Project Requirements
 
@@ -43,7 +43,7 @@ This application helps recruiters and hiring managers quickly identify the best 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.8+
+- Python 3.10+
 - Google Gemini API key (only for interview questions; ranking works without it)
 
 ### Installation
@@ -79,8 +79,7 @@ This application helps recruiters and hiring managers quickly identify the best 
 ### Usage
 
 1. **Login or Sign up**
-   - You can create a user via the **Sign up** tab in the app, or use the seeded demo accounts:
-     - `admin` / `Admin@123`
+   - You can create a user via the **Sign up** tab in the app, or use the seeded demo account:
      - `demo` / `Demo@123`
 2. **Enter Job Description** in the text area
 3. **Upload Resumes** (PDF/DOCX) or enter manually
@@ -111,7 +110,6 @@ candidate_recommendation_engine/
 #### 1. **Parser (`engine/parser.py`)**
 - Extracts text from PDF and DOCX files
 - Parses candidate information (name, email, phone)
-- Handles various resume formats robustly
 - Supports international phone formats
 
 #### 2. **Recommender (`engine/recommender.py`)**
@@ -123,7 +121,6 @@ candidate_recommendation_engine/
 #### 3. **Similarity (`engine/similarity.py`)**
 - Uses Sentence Transformers for embedding generation
 - Computes cosine similarity between job and resumes
-- Handles batch processing efficiently
 
 #### 4. **Questions (`engine/questions.py`)**
 - Suggests 5 interview questions per candidate with Google Gemini 2.5 Flash
@@ -149,11 +146,17 @@ candidate_recommendation_engine/
 6. **Ranking**: Fuse the two rankings (see [evaluation](evaluation/README.md))
 7. **Interview Questions**: Generated on request for a chosen candidate
 
-### Performance
-- **Processing Speed**: ~2-5 seconds per resume
-- **Accuracy**: 95%+ for structured resumes
-- **Scalability**: Handles candidates efficiently and scalable
-- **Memory Usage**: Lightweight (~50MB)
+### Ranking quality
+
+Measured with the [evaluation harness](evaluation/README.md) on 30 resumes. P@5 is the share of the top 5 that are a fit; NDCG@10 rewards putting the strongest candidates highest (1.0 is ideal).
+
+| Method | P@5, 3 development jobs | NDCG@10, development | P@5, 2 test jobs | NDCG@10, test |
+|---|---|---|---|---|
+| One embedding per resume (earlier version) | 0.60 | 0.83 | 0.60 | 0.94 |
+| Keyword matching only (BM25) | 0.80 | 0.89 | 0.60 | 0.99 |
+| **Hybrid (current)** | **0.87** | **0.92** | **0.70** | **0.97** |
+
+This is a small benchmark: the data is synthetic and AI-written, and the labels have not had an independent human review. Treat the numbers as indicative.
 
 ## 🧪 Testing
 
@@ -188,8 +191,7 @@ The application provides:
 - **Local Ranking**: Parsing and ranking run locally
 - **Gemini**: Generating questions sends the job description and that resume to Google, with email addresses and phone numbers removed
 - **Storage**: Resumes are not saved; the local database holds user accounts
-- **API Security**: Secure API key management
-- **Session Management**: Automatic session cleanup
+- **API Key**: Read from `.env`, which is not committed
 
 
 ## 📝 License

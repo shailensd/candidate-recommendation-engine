@@ -43,22 +43,11 @@ class DatabaseManager:
 
     def _ensure_default_users(self) -> None:
         """
-        Create a couple of demo accounts if they don't exist.
+        Create the demo account if it doesn't exist. Its password is public,
+        so it must stay an ordinary user.
         """
         with self._session() as s:
             existing = set(s.scalars(select(User.username)).all())
-
-            if "admin" not in existing:
-                s.add(
-                    User(
-                        username="admin",
-                        email="admin@example.com",
-                        full_name="Admin",
-                        password_hash=hash_password("Admin@123"),
-                        role="admin",
-                        is_active=True,
-                    )
-                )
 
             if "demo" not in existing:
                 s.add(
