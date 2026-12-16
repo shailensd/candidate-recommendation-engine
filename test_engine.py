@@ -270,6 +270,22 @@ def test_interview_questions():
         except QuestionError:
             pass
 
+        # A temporary Gemini error is retried; a permanent one is not
+        from google.genai import errors
+        good = Mock()
+        good.text = '[{"question": "Q", "why_ask": "W", "good_answer": "G", "red_flags": "R"}]'
+        client.models.generate_content.side_effect = [errors.ServerError(503, {}), good]
+        with patch("engine.questions.time.sleep"):
+            assert len(generate_questions("Python job", "Resume", "domain", client)) == 1
+            client.models.generate_content.reset_mock()
+            client.models.generate_content.side_effect = errors.ClientError(400, {})
+            try:
+                generate_questions("Python job", "Resume", "domain", client)
+                raise AssertionError("A permanent error should raise QuestionError")
+            except QuestionError:
+                pass
+            assert client.models.generate_content.call_count == 1, "400 errors should not be retried"
+
         print("✅ Interview questions working correctly")
         return True
     except Exception as e:

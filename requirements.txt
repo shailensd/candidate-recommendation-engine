@@ -12,3 +12,9 @@ python-dotenv>=1.0.0
 # Auth + DB
 sqlalchemy>=2.0.0
 passlib>=1.7.4
+
+# API
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pyjwt>=2.8
