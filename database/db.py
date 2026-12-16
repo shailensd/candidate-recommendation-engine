@@ -28,12 +28,15 @@ class DatabaseManager:
 
     def __init__(self, db_url: str | None = None) -> None:
         if db_url is None:
+            db_url = os.getenv("DATABASE_URL")  # e.g. a hosted Postgres in production
+        if db_url is None:
             # Keep the DB inside the project directory by default.
             db_path = Path(os.getenv("CANDIDATE_REC_DB", "candidate_recommendation.db")).resolve()
             db_url = f"sqlite:///{db_path}"
 
-        # `check_same_thread=False` because Streamlit may use threads.
-        self._engine = create_engine(db_url, connect_args={"check_same_thread": False})
+        # `check_same_thread=False` because web servers use threads (SQLite only).
+        connect_args = {"check_same_thread": False} if db_url.startswith("sqlite") else {}
+        self._engine = create_engine(db_url, connect_args=connect_args, pool_pre_ping=True)
         Base.metadata.create_all(self._engine)
 
         self._ensure_default_users()
@@ -104,6 +107,20 @@ class DatabaseManager:
             s.commit()
 
         return True, "Account created successfully."
+
+    def get_user(self, user_id: int) -> AuthUser | None:
+        """Look up an active user by id, or None."""
+        with self._session() as s:
+            user = s.get(User, user_id)
+            if user is None or not user.is_active:
+                return None
+            return AuthUser(
+                id=user.id,
+                username=user.username,
+                email=user.email,
+                full_name=user.full_name,
+                role=user.role,
+            )
 
     def authenticate(self, *, username: str, password: str) -> AuthUser | None:
         username = (username or "").strip()
