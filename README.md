@@ -76,6 +76,20 @@ This application helps recruiters and hiring managers quickly identify the best 
    streamlit run app.py
    ```
 
+### React frontend (in progress)
+
+The same features with a React interface on a FastAPI backend. It needs Node 22.12 or newer. Run each command in its own terminal from the project folder:
+
+```bash
+uvicorn api.main:get_app --factory --port 8000
+```
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Then open http://localhost:5173.
+
 ### Usage
 
 1. **Login or Sign up**
