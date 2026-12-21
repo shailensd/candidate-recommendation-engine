@@ -55,9 +55,6 @@ logs/
 .env.test.local
 .env.production.local
 
-# Streamlit
-.streamlit/
-
 # Local SQLite database (created at runtime)
 candidate_recommendation.db
 

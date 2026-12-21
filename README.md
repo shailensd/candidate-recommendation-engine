@@ -1,235 +1,126 @@
-# 🧠 Candidate Recommendation Engine
+# Candidate Recommendation Engine
 
-Ranks candidate resumes against a job description and suggests interview questions for the top candidates.
+[![Tests](https://github.com/shailensd/candidate-recommendation-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/shailensd/candidate-recommendation-engine/actions/workflows/tests.yml)
 
-## 📋 Project Requirements
+Ranks resumes against a job description, then helps the recruiter interview the top candidates, even in a field they don't know.
 
-This application was built to meet the following requirements:
-- ✅ Accept a **job description** (text input)
-- ✅ Accept a **list of candidate resumes** (via file upload or text input)
-- ✅ Generate **embeddings** (using Sentence Transformers)
-- ✅ Compute **cosine similarity** between job and each resume
-- ✅ Display the **top 5-10 most relevant candidates** with:
-  - Name/ID and similarity score
-  - **BONUS**: AI-suggested interview questions for each candidate
+Recruiters often screen for technical roles without the background to judge the answers. For each candidate, this app suggests questions based on the gaps between the job and the resume, and says what a good answer and a warning sign sound like.
 
-**Technology Stack**: Streamlit, Python, Sentence Transformers, Google Gemini API
+## Screenshots
 
-## 🎯 Overview
+All candidates shown are made up.
 
-This application helps recruiters and hiring managers quickly identify the best candidates for job openings by:
-- Analyzing job descriptions and candidate resumes
-- Computing semantic similarity using embeddings
-- Suggesting interview questions, including for recruiters new to the field
-- Detecting and handling duplicate candidates automatically
+**Ranked candidates**
 
-## ✨ Features
+![Four candidates ranked for a backend engineer role, each with a match label](docs/screenshots/2-ranked-candidates.jpg)
 
-### Core Functionality
-- ✅ **Job Description Input** - Text area for entering job requirements
-- ✅ **Resume Upload** - Support for PDF and DOCX files
-- ✅ **Manual Resume Entry** - Text input for resume content
-- ✅ **Embedding Generation** - Using Sentence Transformers
-- ✅ **Cosine Similarity** - Semantic matching between job and resumes
-- ✅ **Top 5-10 Candidates** - Ranked by relevance score
-- ✅ **Interview Questions** - Built around gaps between the job and the resume, in plain-language or technical mode, with what a good answer and warning signs sound like
+**Interview questions in plain language**
 
-### Advanced Features
-- 🔍 **Duplicate Detection** - Identifies and removes duplicate candidates
-- 📥 **CSV Export** - Download results for further analysis
-- 🔐 **User Authentication** - Simple login system
-- 🎨 **Modern UI** - Clean, responsive Streamlit interface
+![An interview question opened to show why to ask it, a good answer and warning signs](docs/screenshots/3-interview-questions.jpg)
 
-## 🚀 Quick Start
+**Job description and resumes**
 
-### Prerequisites
-- Python 3.10+
-- Google Gemini API key (only for interview questions; ranking works without it)
+![The form with a job description and pasted resumes](docs/screenshots/1-job-and-resumes.jpg)
 
-### Installation
+## Features
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/shailensd/candidate-recommendation-engine.git
-   cd candidate_recommendation_engine
-   ```
+- Upload PDF or DOCX resumes, or paste text
+- Ranking that combines keyword matching with semantic similarity
+- Duplicate candidate detection
+- Five interview questions per candidate, in plain-language or technical mode
+- CSV export
+- Accounts with hashed passwords and cookie sessions
 
-2. **Create virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
+## How ranking works
 
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+1. Text is extracted from each resume and duplicates are removed.
+2. Each resume is split into overlapping chunks. The embedding model (`all-MiniLM-L6-v2`) only reads about 256 tokens at a time, so without this the rest of a resume is ignored.
+3. Candidates are ranked twice, by average chunk similarity and by BM25 keyword match.
+4. The two rankings are combined with reciprocal rank fusion.
 
-4. **Set up environment variables**
-   ```bash
-   # Create .env file
-   echo "GEMINI_API_KEY=your_api_key_here" > .env
-   ```
+### Measured results
 
-5. **Run the application**
-   ```bash
-   streamlit run app.py
-   ```
+The [evaluation harness](evaluation/README.md) scores ranking methods on 30 resumes. P@5 is the share of the top 5 that are a fit; NDCG@10 rewards putting the strongest candidates highest (1.0 is ideal).
 
-### React frontend (in progress)
+| Method | P@5, 3 development jobs | NDCG@10, development | P@5, 2 test jobs | NDCG@10, test |
+|---|---|---|---|---|
+| One embedding per resume (first version) | 0.60 | 0.83 | 0.60 | 0.94 |
+| Keyword matching only (BM25) | 0.80 | 0.89 | 0.60 | 0.99 |
+| **Hybrid (current)** | **0.87** | **0.92** | **0.70** | **0.97** |
 
-The same features with a React interface on a FastAPI backend. It needs Node 22.12 or newer. Run each command in its own terminal from the project folder:
+A cross-encoder reranker was also tried and did not beat the hybrid, so it is not used.
+
+This is a small benchmark: the data is synthetic and AI-written, and the labels have not had an independent human review. Treat the numbers as indicative.
+
+## Architecture
+
+```
+frontend/     React + TypeScript + Tailwind (Vite)
+api/          FastAPI: accounts, ranking and question endpoints
+engine/       Parsing, ranking and question generation
+database/     User accounts (SQLAlchemy; SQLite by default)
+ml_utils/     Embedding model loading
+evaluation/   Ranking benchmark
+tests/        API tests
+```
+
+## Run it locally
+
+You need Python 3.10+ and Node 22.12+. A [Google Gemini API key](https://aistudio.google.com/apikey) is only needed for interview questions.
+
+```bash
+git clone https://github.com/shailensd/candidate-recommendation-engine.git
+cd candidate-recommendation-engine
+python -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Create a `.env` file:
+
+```
+GEMINI_API_KEY=your_key_here
+SECRET_KEY=any_long_random_string
+```
+
+Start the API:
 
 ```bash
 uvicorn api.main:get_app --factory --port 8000
 ```
 
+In a second terminal, from the project folder, start the frontend:
+
 ```bash
-cd frontend && npm install && npm run dev
+cd frontend
+npm install
+npm run dev
 ```
 
-Then open http://localhost:5173.
+Open http://localhost:5173 and log in with `demo` / `Demo@123`, or create an account. The embedding model downloads the first time the API starts.
 
-### Usage
+## Tests
 
-1. **Login or Sign up**
-   - You can create a user via the **Sign up** tab in the app, or use the seeded demo account:
-     - `demo` / `Demo@123`
-2. **Enter Job Description** in the text area
-3. **Upload Resumes** (PDF/DOCX) or enter manually
-4. **Click "Recommend Candidates"** to analyze
-5. **View Results** and generate interview questions for a candidate
-6. **Download CSV** for further analysis
-
-## 🏗️ Architecture
-
-### Modular Design
-```
-candidate_recommendation_engine/
-├── app.py                 # Main Streamlit application
-├── engine/               # Core processing engine
-│   ├── parser.py         # Resume text extraction & parsing
-│   ├── recommender.py    # Main recommendation logic
-│   ├── similarity.py     # Embedding & similarity calculation
-│   └── questions.py      # Interview question generation
-├── ml_utils/             # Machine learning utilities
-│   └── embedding_model.py # Sentence transformer model
-├── test_engine.py        # Comprehensive test suite
-├── test_data.py          # Sample data for testing
-└── run_tests.py          # User-friendly test runner
-```
-
-### Key Components
-
-#### 1. **Parser (`engine/parser.py`)**
-- Extracts text from PDF and DOCX files
-- Parses candidate information (name, email, phone)
-- Supports international phone formats
-
-#### 2. **Recommender (`engine/recommender.py`)**
-- Orchestrates the entire recommendation process
-- Detects and removes duplicate candidates
-- Generates embeddings and computes similarity
-- Ranks candidates by relevance score
-
-#### 3. **Similarity (`engine/similarity.py`)**
-- Uses Sentence Transformers for embedding generation
-- Computes cosine similarity between job and resumes
-
-#### 4. **Questions (`engine/questions.py`)**
-- Suggests 5 interview questions per candidate with Google Gemini 2.5 Flash
-- Plain-language and technical modes
-- Explains why to ask, what a good answer sounds like and the warning signs
-
-## 🔧 Technical Details
-
-### Technologies Used
-- **Frontend**: Streamlit (Python web framework)
-- **NLP**: Sentence Transformers (all-MiniLM-L6-v2)
-- **Interview Questions**: Google Gemini 2.5 Flash API
-- **File Processing**: pdfplumber, python-docx
-- **Data Processing**: Pandas, NumPy, Scikit-learn
-- **Auth + DB**: SQLite + SQLAlchemy + Passlib (PBKDF2-SHA256)
-
-### Algorithm
-1. **Text Extraction**: Parse resumes from PDF/DOCX files
-2. **Information Extraction**: Extract name, email, phone
-3. **Duplicate Detection**: Remove duplicate candidates
-4. **Embedding Generation**: Convert text to vectors, splitting long resumes into overlapping chunks
-5. **Similarity Calculation**: Average cosine similarity across a resume's chunks, and BM25 keyword match
-6. **Ranking**: Fuse the two rankings (see [evaluation](evaluation/README.md))
-7. **Interview Questions**: Generated on request for a chosen candidate
-
-### Ranking quality
-
-Measured with the [evaluation harness](evaluation/README.md) on 30 resumes. P@5 is the share of the top 5 that are a fit; NDCG@10 rewards putting the strongest candidates highest (1.0 is ideal).
-
-| Method | P@5, 3 development jobs | NDCG@10, development | P@5, 2 test jobs | NDCG@10, test |
-|---|---|---|---|---|
-| One embedding per resume (earlier version) | 0.60 | 0.83 | 0.60 | 0.94 |
-| Keyword matching only (BM25) | 0.80 | 0.89 | 0.60 | 0.99 |
-| **Hybrid (current)** | **0.87** | **0.92** | **0.70** | **0.97** |
-
-This is a small benchmark: the data is synthetic and AI-written, and the labels have not had an independent human review. Treat the numbers as indicative.
-
-## 🧪 Testing
-
-### Run Tests
 ```bash
-# Quick test (basic functionality)
-python run_tests.py
-
-# Comprehensive test suite
-python test_engine.py
+pip install -r requirements-dev.txt
+python test_engine.py      # engine
+python -m pytest tests     # API
 ```
 
-### Test Coverage
-- ✅ Import validation
-- ✅ Text processing and cleaning
-- ✅ Embedding generation
-- ✅ Similarity calculation
-- ✅ Duplicate detection
-- ✅ Error handling
-- ✅ Full pipeline testing
+GitHub Actions runs both, and builds the frontend, on every pull request.
 
-## 📊 Sample Results
+## Privacy
 
-The application provides:
-- **Ranked candidate list** with similarity scores
-- **Interview questions** for the top candidates, on request
-- **Duplicate detection** warnings
-- **CSV export** for further analysis
+- Parsing and ranking run on your machine.
+- Asking for interview questions sends the job description and that resume to Google Gemini, with email addresses and phone numbers removed. Names and employers are still sent.
+- Resumes are not saved. The database holds only user accounts.
 
-## 🔒 Security & Privacy
+## Limitations
 
-- **Local Ranking**: Parsing and ranking run locally
-- **Gemini**: Generating questions sends the job description and that resume to Google, with email addresses and phone numbers removed
-- **Storage**: Resumes are not saved; the local database holds user accounts
-- **API Key**: Read from `.env`, which is not committed
+- Ranking is a screening aid, not a hiring decision. It has not been tested for bias.
+- Two-column and heavily designed PDF resumes have not been tested.
+- It is built to run locally; it has not been deployed or load tested.
 
+## License
 
-## 📝 License
-
-This project is licensed under the MIT License.
-
-## 🆘 Support
-
-For issues and questions:
-1. Check the test suite: `python run_tests.py`
-2. Review the logs for error messages
-3. Ensure all dependencies are installed
-4. Verify your Gemini API key is set correctly
-
-## 🎯 Future Enhancements
-
-- [ ] Add appointment scheduler
-- [ ] Improve UI with other libraries/frameworks
-- [ ] Provide advanced analytics
-- [ ] Multi-language support
-- [ ] Advanced filtering options
-- [ ] Integration with ATS systems
-- [ ] Batch processing for large datasets
-- [ ] Custom embedding models
-- [ ] Real-time collaboration features
-
-
+[MIT](LICENSE)
