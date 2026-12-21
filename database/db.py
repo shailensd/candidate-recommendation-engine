@@ -23,7 +23,7 @@ class AuthUser:
 
 class DatabaseManager:
     """
-    Simple SQLite-backed user DB for Streamlit auth.
+    User accounts, in SQLite by default.
     """
 
     def __init__(self, db_url: str | None = None) -> None:

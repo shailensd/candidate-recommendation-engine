@@ -3,6 +3,10 @@ import logging
 import os
 import secrets
 
+from dotenv import load_dotenv
+
+load_dotenv()  # before reading the settings below
+
 logger = logging.getLogger(__name__)
 
 SECRET_KEY = os.getenv("SECRET_KEY")

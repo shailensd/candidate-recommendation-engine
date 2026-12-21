@@ -105,7 +105,7 @@ def main():
         print("\n⚠️ Some tests failed. Please check the errors above.")
     
     print("\nTo run the full application, use:")
-    print("streamlit run app.py")
+    print("uvicorn api.main:get_app --factory --port 8000  (see README for the frontend)")
 
 if __name__ == "__main__":
     main()
